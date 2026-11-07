@@ -6,5 +6,6 @@
     ./tools.nix
     ./television.nix
     ./wezterm.nix
+    ./sysmem.nix
   ];
 }

@@ -127,14 +127,8 @@
             "[jsonc]"."editor.defaultFormatter" = "vscode.json-language-features";
             "[markdown]"."editor.defaultFormatter" = "yzhang.markdown-all-in-one";
             "json.schemaDownload.trustedDomains" = {
-              "https://schemastore.azurewebsites.net/" = true;
-              "https://raw.githubusercontent.com/microsoft/vscode/" = true;
-              "https://raw.githubusercontent.com/devcontainers/spec/" = true;
-              "https://www.schemastore.org/" = true;
-              "https://json.schemastore.org/" = true;
-              "https://json-schema.org/" = true;
-              "https://developer.microsoft.com/json-schemas/" = true;
               "https://biomejs.dev" = true;
+              "https://*.githubusercontent.com" = true;
             };
 
             # Explorer/Workbench

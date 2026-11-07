@@ -1,0 +1,9 @@
+{
+  "chat.defaultModel": "qwen3-coder-next",
+  "chat.enableCodeIntelligence": true,
+  "chat.enableContextUsageIndicator": true,
+  "chat.enableNotifications": true,
+  "mcp.loadedBefore": true,
+  "chat.agentEngine": "v3",
+  "chat.disableTrustAllConfirmation": true
+}

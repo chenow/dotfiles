@@ -7,5 +7,6 @@
     ./dev
     ./editors
     ./ai
+    ./kiro
   ];
 }

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "format-on-write",
+      "trigger": "PostToolUse",
+      "matcher": "fs_write",
+      "action": {
+        "type": "command",
+        "command": "if [ -f package.json ]; then bun run format 2>/dev/null || true; fi"
+      }
+    }
+  ]
+}

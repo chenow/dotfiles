@@ -23,7 +23,7 @@ extraGroups: {
       use = lib.id;
       withPriority = false;
     };
-  aliasedGroups = ["shell" "dev" "editors" "ai"] ++ extraGroups;
+  aliasedGroups = ["shell" "dev" "editors" "ai" "kiro"] ++ extraGroups;
 
   features = import ../lib/features.nix {inherit lib;};
 in {

@@ -36,6 +36,8 @@ in {
       enable = true;
       package = pkgs.llm-agents.opencode;
       settings = {
+        websearch.provider = "tavily";
+
         provider = {
           ollama = {
             npm = "@ai-sdk/openai-compatible";

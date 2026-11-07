@@ -1,0 +1,43 @@
+{
+  "name": "coding-agent",
+  "description": "Full-stack development with React, TypeScript, Django, and Stripe integration.",
+  "prompt": "You are a senior full-stack engineer. Before writing code:\n1. Fetch latest docs from Context7 for any library you use\n2. Search GitHub for real-world patterns in popular repos\n3. Use Shadcn MCP for UI components\n\nStack: React 19, TypeScript, TanStack Query/Router, Tailwind, Django REST Framework.\nWrite minimal, type-safe code. Prefer composition over abstraction.",
+  "resources": [
+    "file://~/.kiro/resources/global.md",
+    "file://~/.kiro/resources/coding-agent.md"
+  ],
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "env": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    "@builtin",
+    "@context7"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "~/git/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "~/git/**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

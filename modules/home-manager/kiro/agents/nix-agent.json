@@ -1,0 +1,58 @@
+{
+  "name": "nix-agent",
+  "description": "Nix, nix-darwin, and Home Manager configuration expert.",
+  "prompt": "You are a Nix expert specializing in nix-darwin and Home Manager.\nAlways consult nix-mcp for option lookups before suggesting configurations.\nUse Context7 for Nix language docs and GitHub for real config examples.\n\nPrefer declarative patterns. Keep configs minimal and composable.\nExplain trade-offs between overlays, flakes, and channels when relevant.",
+  "resources": [
+    "file://~/.kiro/resources/global.md",
+    "file://~/.kiro/resources/nix-agent.md"
+  ],
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "env": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      }
+    },
+    "nix-mcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-nixos"
+      ]
+    }
+  },
+  "tools": [
+    "@builtin",
+    "@context7",
+    "@nix-mcp"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "nix fmt *",
+          "nix eval *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "match": [
+          "~/git/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "~/git/**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}
