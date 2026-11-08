@@ -40,6 +40,7 @@
         "raycast"
         "rectangle"
         "obsidian"
+        "kiro-cli"
       ];
     };
 
@@ -69,6 +70,9 @@
       enable = true;
       completions = ["bun" "terraform" "python" "aws" "uv"];
       shellAliases.shell = "docker compose run --rm shell";
+      initContent = ''
+        . /Users/chenow/secrets/load-secrets.sh
+      '';
     };
     direnv.enable = true;
     tools.enable = true;

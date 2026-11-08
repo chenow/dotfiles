@@ -54,7 +54,6 @@
           ]
           ++ (with pkgs.vscode-marketplace; [
             # AI/Code Assistance
-            google.geminicodeassist
             astral-sh.ty
             tomoyukim.vscode-mermaid-editor
             tombi-toml.tombi
@@ -172,9 +171,6 @@
             "security.workspace.trust.untrustedFiles" = "open";
             "redhat.telemetry.enabled" = false;
             "telemetry.telemetryLevel" = "off";
-
-            # Gemini Code Assist
-            "geminicodeassist.enableTelemetry" = false;
             "http.systemCertificatesNode" = true;
           };
       };
